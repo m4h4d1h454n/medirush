@@ -4,7 +4,7 @@
  * Keep this in sync with SESSION_TIMEOUT_SECONDS in auth.php (server-side backstop).
  */
 (function () {
-    var TIMEOUT_MS = 5 * 60 * 1000; // 5 minutes
+    var TIMEOUT_MS = 30 * 60 * 1000; // 5 minutes
     var timer = null;
 
     function goToLogout() {
