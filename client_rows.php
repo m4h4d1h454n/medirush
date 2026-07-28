@@ -24,7 +24,7 @@ if (!$rows): ?>
         <td class="px-4 py-3"><?= h($r['email']) ?></td>
         <td class="px-4 py-3 max-w-xs truncate" title="<?= h($r['medications']) ?>"><?= h($r['medications']) ?></td>
         <td class="px-4 py-3 text-right">
-            <?= $r['medicine_value'] !== null ? '৳ ' . number_format((float)$r['medicine_value'], 2) : '—' ?>
+            <?= $r['medicine_value'] !== null ? '' . number_format((float)$r['medicine_value'], 2) : '—' ?>
         </td>
         <td class="px-4 py-3"><?= h($r['payment_method']) ?></td>
         <td class="px-4 py-3 max-w-xs truncate" title="<?= h($r['remarks']) ?>"><?= h($r['remarks']) ?></td>

@@ -73,6 +73,7 @@ $stmt = $pdo->prepare("
     SELECT DATE(created_at) AS d, COUNT(*) AS cnt
     FROM clients
     WHERE created_at >= :start
+    and status = 1
     GROUP BY DATE(created_at)
 ");
 $stmt->execute([':start' => $startDate . ' 00:00:00']);

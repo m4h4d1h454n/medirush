@@ -7,9 +7,9 @@
 declare(strict_types=1);
 
 // ---- Configuration (edit these for your environment) ----
-const DB_HOST = 'localhost';
+const DB_HOST = '10.10.29.30';
 const DB_NAME = 'medirush_bd';
-const DB_USER = 'root';
+const DB_USER = 'medirush_user';
 const DB_PASS = 'Mahadi#96';
 const DB_CHARSET = 'utf8mb4';
 

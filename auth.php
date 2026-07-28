@@ -28,7 +28,7 @@ if (empty($_SESSION['user_id'])) {
 }
 
 // Auto-logout after 5 minutes of inactivity (no request made to any protected page).
-const SESSION_TIMEOUT_SECONDS = 300;
+const SESSION_TIMEOUT_SECONDS = 1800;
 
 if (!empty($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) > SESSION_TIMEOUT_SECONDS) {
     $_SESSION = [];

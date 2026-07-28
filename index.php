@@ -138,7 +138,7 @@ require __DIR__ . '/partials/layout_top.php';
                         <th class="px-4 py-3">Mobile</th>
                         <th class="px-4 py-3">Email</th>
                         <th class="px-4 py-3">Medications</th>
-                        <th class="px-4 py-3 text-right">Value</th>
+                        <th class="px-4 py-3">Value(BDT)</th>
                         <th class="px-4 py-3">Payment</th>
                         <th class="px-4 py-3">Remarks</th>
                         <th class="px-4 py-3 text-center">Actions</th>
