@@ -57,38 +57,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$pageTitle  = 'Change Password';
+$activePage = '';
+require __DIR__ . '/partials/layout_top.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Change Password — MediRush.BD</title>
-    <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 min-h-screen">
 
-    <header class="bg-red-700 text-white">
-        <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-            <h1 class="text-xl font-bold">MediRush.BD</h1>
-            <a href="index.php" class="text-sm bg-red-900 hover:bg-red-950 px-3 py-1.5 rounded transition-colors duration-200">&larr; Back to Dashboard</a>
-        </div>
-    </header>
-
-    <main class="max-w-2xl mx-auto px-4 py-6">
-        <div class="bg-white shadow rounded-lg p-6">
-            <h2 class="text-lg font-semibold text-gray-800 mb-4">Change Password</h2>
-            <p class="text-sm text-gray-500 mb-4">
+        <div class="bg-white shadow-sm border border-slate-200 rounded-xl p-6 max-w-2xl">
+            <h2 class="text-lg font-semibold text-slate-800 mb-4">Change Password</h2>
+            <p class="text-sm text-slate-500 mb-4">
                 Logged in as <strong><?= h($_SESSION['username']) ?></strong>
             </p>
 
             <?php if ($success): ?>
-                <div class="bg-green-100 text-green-800 text-sm rounded p-3 mb-4"><?= h($success) ?></div>
+                <div class="bg-green-100 text-green-800 text-sm rounded-lg p-3 mb-4"><?= h($success) ?></div>
             <?php endif; ?>
 
             <?php if ($errors): ?>
-                <div class="bg-red-100 text-red-700 text-sm rounded p-3 mb-4">
+                <div class="bg-red-100 text-red-700 text-sm rounded-lg p-3 mb-4">
                     <ul class="list-disc list-inside space-y-1">
                         <?php foreach ($errors as $e): ?>
                             <li><?= h($e) ?></li>
@@ -101,34 +87,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
 
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Current Password *</label>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Current Password *</label>
                     <input type="password" name="current_password" required autofocus
-                           class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                           class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                 </div>
 
                 <div class="mb-4">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">New Password *</label>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">New Password *</label>
                     <input type="password" name="new_password" required minlength="8"
-                           class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
-                    <p class="text-xs text-gray-400 mt-1">At least 8 characters.</p>
+                           class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <p class="text-xs text-slate-400 mt-1">At least 8 characters.</p>
                 </div>
 
                 <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Confirm New Password *</label>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Confirm New Password *</label>
                     <input type="password" name="confirm_password" required minlength="8"
-                           class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                           class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                 </div>
 
                 <div class="flex justify-end gap-3">
-                    <a href="index.php" class="px-4 py-2 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors duration-200">Cancel</a>
-                    <button type="submit" class="px-4 py-2 rounded text-sm bg-red-700 text-white font-semibold hover:bg-red-800 transition-colors duration-200">
+                    <a href="index.php" class="px-4 py-2 rounded-lg text-sm bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors duration-200">Cancel</a>
+                    <button type="submit" class="px-4 py-2 rounded-lg text-sm bg-red-700 text-white font-semibold hover:bg-red-800 transition-colors duration-200">
                         Update Password
                     </button>
                 </div>
             </form>
         </div>
-    </main>
 
-    <script src="assets/idle-timeout.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/partials/layout_bottom.php'; ?>

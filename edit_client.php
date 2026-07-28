@@ -179,33 +179,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$pageTitle  = 'Edit Client';
+$activePage = 'clients';
+require __DIR__ . '/partials/layout_top.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Client — MediRush.BD</title>
-    <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-100 min-h-screen">
 
-    <header class="bg-red-700 text-white">
-        <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-            <h1 class="text-xl font-bold">MediRush.BD</h1>
-            <a href="index.php" class="text-sm bg-red-900 hover:bg-red-950 px-3 py-1.5 rounded transition-colors duration-200">&larr; Back to Dashboard</a>
-        </div>
-    </header>
-
-    <main class="max-w-4xl mx-auto px-4 py-6">
-        <div class="bg-white shadow rounded-lg p-6">
-            <h2 class="text-lg font-semibold text-gray-800 mb-4">
-                Edit Client <span class="text-gray-400 font-normal">#<?= (int)$clientId ?></span>
+        <div class="bg-white shadow-sm border border-slate-200 rounded-xl p-6">
+            <h2 class="text-lg font-semibold text-slate-800 mb-4">
+                Edit Client <span class="text-slate-400 font-normal">#<?= (int)$clientId ?></span>
             </h2>
 
             <?php if ($errors): ?>
-                <div class="bg-red-100 text-red-700 text-sm rounded p-3 mb-4">
+                <div class="bg-red-100 text-red-700 text-sm rounded-lg p-3 mb-4">
                     <ul class="list-disc list-inside space-y-1">
                         <?php foreach ($errors as $e): ?>
                             <li><?= h($e) ?></li>
@@ -220,61 +206,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div class="sm:col-span-2">
-                        <h3 class="text-sm font-semibold text-gray-500 uppercase mb-2">Client Information</h3>
+                        <h3 class="text-sm font-semibold text-slate-500 uppercase mb-2">Client Information</h3>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Client Code *</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Client Code *</label>
                         <input type="text" name="client_code" value="<?= h($form['client_code']) ?>" required
-                               class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Full Name *</label>
                         <input type="text" name="name" value="<?= h($form['name']) ?>" required
-                               class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Address</label>
                         <textarea name="address" rows="2"
-                                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"><?= h($form['address']) ?></textarea>
+                                  class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"><?= h($form['address']) ?></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Mobile</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Mobile</label>
                         <input type="text" name="mobile" value="<?= h($form['mobile']) ?>"
-                               class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
                         <input type="email" name="email" value="<?= h($form['email']) ?>"
-                               class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div class="sm:col-span-2">
-                        <h3 class="text-sm font-semibold text-gray-500 uppercase mb-2">Medical & Billing Information</h3>
+                        <h3 class="text-sm font-semibold text-slate-500 uppercase mb-2">Medical &amp; Billing Information</h3>
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Medications</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Medications</label>
                         <textarea name="medications" rows="2"
-                                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"><?= h($form['medications']) ?></textarea>
+                                  class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"><?= h($form['medications']) ?></textarea>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Medicine Value (৳)</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Medicine Value (৳)</label>
                         <input type="number" step="0.01" min="0" name="medicine_value" value="<?= h((string)$form['medicine_value']) ?>"
-                               class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                               class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Payment Method</label>
                         <select name="payment_method"
-                                class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
+                                class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500">
                             <?php foreach (['Cash', 'Card', 'Mobile Banking'] as $method): ?>
                                 <option value="<?= h($method) ?>" <?= $form['payment_method'] === $method ? 'selected' : '' ?>>
                                     <?= h($method) ?>
@@ -284,22 +270,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Remarks</label>
                         <textarea name="remarks" rows="2"
-                                  class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"><?= h($form['remarks']) ?></textarea>
+                                  class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-500"><?= h($form['remarks']) ?></textarea>
                     </div>
                 </div>
 
                 <div class="flex justify-end gap-3">
-                    <a href="index.php" class="px-4 py-2 rounded text-sm bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors duration-200">Cancel</a>
-                    <button type="submit" class="px-4 py-2 rounded text-sm bg-red-700 text-white font-semibold hover:bg-red-800 transition-colors duration-200">
+                    <a href="index.php" class="px-4 py-2 rounded-lg text-sm bg-slate-200 text-slate-700 hover:bg-slate-300 transition-colors duration-200">Cancel</a>
+                    <button type="submit" class="px-4 py-2 rounded-lg text-sm bg-red-700 text-white font-semibold hover:bg-red-800 transition-colors duration-200">
                         Update Client
                     </button>
                 </div>
             </form>
         </div>
-    </main>
 
-    <script src="assets/idle-timeout.js"></script>
-</body>
-</html>
+<?php require __DIR__ . '/partials/layout_bottom.php'; ?>
