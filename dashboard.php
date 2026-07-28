@@ -89,10 +89,19 @@ foreach ($days as $d) {
 // Friendlier day labels for the charts (e.g. "Jul 24")
 $dayLabels = array_map(static fn(string $d) => date('M j', strtotime($d)), $days);
 
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
+
 $pageTitle  = 'Dashboard';
 $activePage = 'dashboard';
 require __DIR__ . '/partials/layout_top.php';
 ?>
+
+        <?php if ($flash): ?>
+            <div class="bg-green-100 text-green-800 text-sm rounded-lg p-3 mb-4">
+                <?= h($flash) ?>
+            </div>
+        <?php endif; ?>
 
         <h2 class="text-xl font-bold text-slate-800 mb-4">Dashboard</h2>
 

@@ -14,7 +14,7 @@ require_once __DIR__ . '/db.php';
 
 // Already logged in? Go straight to dashboard.
 if (!empty($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: dashboard.php');
     exit;
 }
 
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['role']     = $user['role'];
 
-                header('Location: index.php');
+                header('Location: dashboard.php');
                 exit;
             } else {
                 $error = 'Invalid username or password.';

@@ -100,7 +100,7 @@ function require_role(array $allowedRoles): void
 {
     if (!in_array(current_role(), $allowedRoles, true)) {
         $_SESSION['flash'] = 'You do not have permission to do that.';
-        header('Location: index.php');
+        header('Location: dashboard.php');
         exit;
     }
 }
