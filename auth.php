@@ -16,6 +16,7 @@ require_once __DIR__ . '/db.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start([
+        'save_path'        => '/var/lib/php/session_medirush',
         'cookie_httponly' => true,
         'cookie_samesite' => 'Lax',
     ]);
@@ -28,7 +29,7 @@ if (empty($_SESSION['user_id'])) {
 }
 
 // Auto-logout after 5 minutes of inactivity (no request made to any protected page).
-const SESSION_TIMEOUT_SECONDS = 1800;
+const SESSION_TIMEOUT_SECONDS = 300;
 
 if (!empty($_SESSION['last_activity']) && (time() - $_SESSION['last_activity']) > SESSION_TIMEOUT_SECONDS) {
     $_SESSION = [];

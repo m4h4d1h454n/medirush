@@ -73,7 +73,6 @@ $stmt = $pdo->prepare("
     SELECT DATE(created_at) AS d, COUNT(*) AS cnt
     FROM clients
     WHERE created_at >= :start
-    and status = 1
     GROUP BY DATE(created_at)
 ");
 $stmt->execute([':start' => $startDate . ' 00:00:00']);
@@ -90,6 +89,17 @@ foreach ($days as $d) {
 // Friendlier day labels for the charts (e.g. "Jul 24")
 $dayLabels = array_map(static fn(string $d) => date('M j', strtotime($d)), $days);
 
+// ---- Medicine Details summary analytics ----
+$medStats = $pdo->query("
+    SELECT
+        COUNT(*) AS total_medicines,
+        COUNT(DISTINCT NULLIF(company_name, '')) AS total_companies,
+        COALESCE(AVG(mrp), 0) AS avg_mrp,
+        COALESCE(AVG(tp_vat), 0) AS avg_tp_vat
+    FROM medicines
+    WHERE status = 1
+")->fetch();
+
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
@@ -105,6 +115,26 @@ require __DIR__ . '/partials/layout_top.php';
         <?php endif; ?>
 
         <h2 class="text-xl font-bold text-slate-800 mb-4">Dashboard</h2>
+
+        <!-- Medicine Details summary analytics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <p class="text-xs font-semibold text-slate-400 uppercase mb-1">Total Medicines</p>
+                <p class="text-2xl font-bold text-slate-800"><?= (int)$medStats['total_medicines'] ?></p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <p class="text-xs font-semibold text-slate-400 uppercase mb-1">Companies</p>
+                <p class="text-2xl font-bold text-slate-800"><?= (int)$medStats['total_companies'] ?></p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <p class="text-xs font-semibold text-slate-400 uppercase mb-1">Avg. MRP</p>
+                <p class="text-2xl font-bold text-slate-800">৳ <?= number_format((float)$medStats['avg_mrp'], 2) ?></p>
+            </div>
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                <p class="text-xs font-semibold text-slate-400 uppercase mb-1">Avg. TP + Vat</p>
+                <p class="text-2xl font-bold text-slate-800">৳ <?= number_format((float)$medStats['avg_tp_vat'], 2) ?></p>
+            </div>
+        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
 

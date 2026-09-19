@@ -95,6 +95,14 @@ $activePage = $activePage ?? 'dashboard';
                     </svg>
                     Client Management
                 </a>
+                <a href="medicines.php"
+                   class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200
+                          <?= $activePage === 'medicines' ? 'bg-red-50 text-red-700' : 'text-slate-600 hover:bg-slate-50' ?>">
+                    <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7m14 0V5a2 2 0 00-2-2H7a2 2 0 00-2 2v2m14 0H5m7 3v4m-2-2h4" />
+                    </svg>
+                    Medicine Details
+                </a>
             </nav>
         </aside>
 
@@ -107,6 +115,10 @@ $activePage = $activePage ?? 'dashboard';
             <a href="index.php"
                class="flex-1 text-center py-2.5 text-xs font-semibold <?= $activePage === 'clients' ? 'text-red-700' : 'text-slate-500' ?>">
                 Clients
+            </a>
+            <a href="medicines.php"
+               class="flex-1 text-center py-2.5 text-xs font-semibold <?= $activePage === 'medicines' ? 'text-red-700' : 'text-slate-500' ?>">
+                Medicines
             </a>
         </div>
 

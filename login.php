@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 session_start([
+    'save_path'        => '/var/lib/php/session_medirush',
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
 ]);
@@ -29,7 +30,7 @@ $error = '';
 if (($_GET['locked'] ?? '') === '1') {
     $error = 'Your account has been locked. Please contact an administrator.';
 } elseif (($_GET['timeout'] ?? '') === '1') {
-    $error = 'You were logged out due to 30 minutes of inactivity.';
+    $error = 'You were logged out due to 5 minutes of inactivity.';
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

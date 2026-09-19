@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 session_start([
+    'save_path'        => '/var/lib/php/session_medirush',
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
 ]);
